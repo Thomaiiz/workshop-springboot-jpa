@@ -3,10 +3,20 @@ package com.example.course.entities;
 import java.io.Serializable;
 import java.util.Objects;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "tb_user")
 public class User implements Serializable{
 
 	private static final long serialVersionUID = 1L;
 	
+	@Id //chave primaria = id e comop e  uma chave numerica vai ser auto incrementada no banco de dados
+	@GeneratedValue(strategy = GenerationType.IDENTITY) //dizer ao banco de dados
 	private Long id;
 	private String name;
 	private String email;
