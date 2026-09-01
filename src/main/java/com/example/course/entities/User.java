@@ -13,6 +13,10 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "tb_user")
@@ -23,9 +27,22 @@ public class User implements Serializable{
 	@Id //chave primaria = id e comop e  uma chave numerica vai ser auto incrementada no banco de dados
 	@GeneratedValue(strategy = GenerationType.IDENTITY) //dizer ao banco de dados
 	private Long id;
+
+	@NotBlank(message = "Nome obrigatório")
+	@Size(min = 3, max = 100)
 	private String name;
+
+	@NotBlank(message = "Email obrigatório")
+	@Email(message = "Email inválido")
 	private String email;
+
+	@NotBlank(message = "Telefone obrigatório")
+	@Pattern(regexp = "^\\d{9,11}$", message = "9-11 dígitos")
 	private String phone;
+
+	@NotBlank(message = "Senha obrigatória")
+	@Size(min = 6)
+	@JsonIgnore
 	private String password;
 	
 	@JsonIgnore
