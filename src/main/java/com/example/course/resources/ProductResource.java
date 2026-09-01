@@ -12,8 +12,6 @@ import org.springframework.web.bind.annotation.RestController;
 import com.example.course.entities.Product;
 import com.example.course.services.ProductService;
 
-
-
 @RestController
 @RequestMapping(value = "/products")
 public class ProductResource {
