@@ -13,15 +13,15 @@ import com.example.course.entities.Order;
 import com.example.course.entities.OrderItem;
 import com.example.course.entities.Payment;
 import com.example.course.entities.Product;
+import com.example.course.entities.Role;
 import com.example.course.entities.User;
 import com.example.course.entities.enums.OrderStatus;
 import com.example.course.repositories.CategoryRepository;
 import com.example.course.repositories.OrderItemRepository;
 import com.example.course.repositories.OrderRepository;
 import com.example.course.repositories.ProductRepository;
+import com.example.course.repositories.RoleRepository;
 import com.example.course.repositories.UserRepository;
-
-
 
 @Configuration
 @Profile("test")
@@ -42,8 +42,15 @@ public class TestConfig implements CommandLineRunner {
 	@Autowired
 	private OrderItemRepository orderItemRepository;
 	
+	@Autowired
+	private RoleRepository roleRepository;
+	
 	@Override
 	public void run(String... args) throws Exception {
+		
+		Role role1 = new Role(null, "ROLE_CLIENT");
+		Role role2 = new Role(null, "ROLE_ADMIN");
+		roleRepository.saveAll(Arrays.asList(role1, role2));
 		
 		Category cat1 = new Category(null, "Electronics");
 		Category cat2 = new Category(null, "Books");
@@ -70,11 +77,19 @@ public class TestConfig implements CommandLineRunner {
 		User u1 = new User(null, "Maria Brown", "maria@gmail.com", "988888888", "123456");
 		User u2 = new User(null, "Alex Green", "alex@gmail.com", "977777777", "123456");
 		
+		u1.getRoles().add(role1); // Maria é apenas Client
+		u2.getRoles().add(role1);
+		u2.getRoles().add(role2); // Thomaz é Client e Admin
+		
+		User principalUser = new User(null, "Admin User", "admin@gmail.com", "999999999", "123456");
+		principalUser.getRoles().add(role2);
+		
+		userRepository.saveAll(Arrays.asList(u1, u2, principalUser));
+		
 		Order o1 = new Order(null, Instant.parse("2019-06-20T19:53:07Z"), OrderStatus.PAID, u1);
 		Order o2 = new Order(null, Instant.parse("2019-07-21T03:42:10Z"), OrderStatus.WAITING_PAYMENT, u2);
 		Order o3 = new Order(null, Instant.parse("2019-07-22T15:21:22Z"), OrderStatus.WAITING_PAYMENT, u1);
 		
-		userRepository.saveAll(Arrays.asList(u1, u2));
 		orderRepository.saveAll(Arrays.asList(o1, o2, o3));
 		
 		OrderItem oi1 = new OrderItem(o1, p1, 2, p1.getPrice());
@@ -82,12 +97,11 @@ public class TestConfig implements CommandLineRunner {
 		OrderItem oi3 = new OrderItem(o2, p3, 2, p3.getPrice());
 		OrderItem oi4 = new OrderItem(o3, p5, 2, p5.getPrice()); 
 		
-		orderItemRepository.saveAll(Arrays.asList(oi1,oi2,oi3,oi4));
+		orderItemRepository.saveAll(Arrays.asList(oi1, oi2, oi3, oi4));
 		
-		Payment pay1 = new Payment(null,Instant.parse("2019-06-20T21:53:07Z"),o1);
+		Payment pay1 = new Payment(null, Instant.parse("2019-06-20T21:53:07Z"), o1);
 		o1.setPayment(pay1);
 		
 		orderRepository.save(o1);
-		
 	}
 }

@@ -22,7 +22,7 @@ import com.example.course.services.ProductService;
 import jakarta.validation.Valid;
 
 @RestController
-@RequestMapping(value = "/api/products")
+@RequestMapping(value = "/products")
 public class ProductResource {
 
     @Autowired
