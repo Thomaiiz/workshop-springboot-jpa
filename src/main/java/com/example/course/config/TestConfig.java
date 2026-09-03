@@ -45,6 +45,9 @@ public class TestConfig implements CommandLineRunner {
 	@Autowired
 	private RoleRepository roleRepository;
 	
+	@Autowired
+	private org.springframework.security.crypto.password.PasswordEncoder passwordEncoder;
+	
 	@Override
 	public void run(String... args) throws Exception {
 		
@@ -74,14 +77,14 @@ public class TestConfig implements CommandLineRunner {
 		
 		productRepository.saveAll(Arrays.asList(p1, p2, p3, p4, p5));
 		
-		User u1 = new User(null, "Maria Brown", "maria@gmail.com", "988888888", "123456");
-		User u2 = new User(null, "Alex Green", "alex@gmail.com", "977777777", "123456");
+		User u1 = new User(null, "Maria Brown", "maria@gmail.com", "988888888", passwordEncoder.encode("123456"));
+		User u2 = new User(null, "Alex Green", "alex@gmail.com", "977777777", passwordEncoder.encode("123456"));
 		
 		u1.getRoles().add(role1); // Maria é apenas Client
 		u2.getRoles().add(role1);
 		u2.getRoles().add(role2); // Thomaz é Client e Admin
 		
-		User principalUser = new User(null, "Admin User", "admin@gmail.com", "999999999", "123456");
+		User principalUser = new User(null, "Admin User", "admin@gmail.com", "999999999", passwordEncoder.encode("123456"));
 		principalUser.getRoles().add(role2);
 		
 		userRepository.saveAll(Arrays.asList(u1, u2, principalUser));
